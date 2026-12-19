@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #10291f;
+  --color-forest-deep: #0b1d16;
+  --color-forest-soft: #173a2c;
+  --color-charcoal: #101813;
+  --color-gold: #c5a15b;
+  --color-gold-light: #d9be83;
+  --color-gold-muted: #9b7d42;
+  --color-ivory: #f5f1e8;
+  --color-ivory-dark: #eae3d2;
+  --color-parchment: #fbf9f4;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.museum-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 161, 91, 0.55) 20%,
+    rgba(197, 161, 91, 0.85) 50%,
+    rgba(197, 161, 91, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+.archival-photo {
+  filter: sepia(0.14) contrast(1.04) brightness(0.98);
+  transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .archival-photo {
+  filter: sepia(0.04) contrast(1.06) brightness(1);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #10291f;
+  color: #f5f1e8;
+  border: 2px solid #c5a15b;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Subtle horizontal scrollbar hiding for museum filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
